@@ -1,79 +1,159 @@
 # Sistema Musical com 3 Buzzers
 
-Firmware em C para o ATmega328P do Arduino Uno (16 MHz), com três modos:
-reprodução de presets da EEPROM, reprodução de notas enviadas por UART e
-gravação de novos presets a partir de ficheiros MIDI. São armazenáveis dois
-presets de até 255 eventos; os botões B1 e B2 selecionam os presets 1 e 2. Os três
-buzzers podem ser ativados em simultâneo e reproduzem a frequência selecionada.
+Firmware em C para o ATmega328P (16 MHz), com três modos: reprodução de
+presets da EEPROM, reprodução de notas enviadas por UART e gravação de novos
+presets a partir de ficheiros MIDI. São armazenáveis dois presets de até 255
+eventos; os botões B1 e B2 selecionam os presets 1 e 2. Os três buzzers podem
+tocar em simultâneo, uma voz por buzzer.
+
+| | |
+| --- | --- |
+| Unidade curricular | Laboratórios de Desenvolvimento de Hardware (LDH) |
+| Curso | CTeSP em Sistemas Eletrónicos e Computadores — IPCA/UPCA |
+| Ano letivo | 2026/2027 |
+| Grupo | 8 — Luís Miranda e Rodrigo |
+| Docentes | Carlos Ferreira e Carlos Silva |
 
 ## Índice
 
 - [Objetivo](#objetivo)
+- [Guia rápido](#guia-rápido)
 - [Modos de funcionamento](#modos-de-funcionamento)
 - [Hardware](#hardware)
 - [Comunicação UART](#comunicação-uart)
 - [Formato da trama de gravação](#formato-da-trama-de-gravação)
 - [Implementação](#implementação)
 - [Fluxograma](#fluxograma)
+- [Testes](#testes)
 - [Limites atuais](#limites-atuais)
+- [Decisões em aberto](#decisões-em-aberto)
 - [Estrutura do repositório](#estrutura-do-repositório)
 - [Compilar e carregar](#compilar-e-carregar)
-- [Prazos](#prazos)
+- [Entregas](#entregas)
 
 ## Objetivo
 
 Sistema embebido que reproduz música em 3 buzzers (uma voz por buzzer),
 alimentado por USB e controlado por botões e por um terminal série no PC.
 
+## Guia rápido
+
+1. Ligar a placa ao PC por USB. Arranca no modo 1 (LED1 aceso) e envia
+   `Modo 1` pela UART.
+2. Carregar em B3 para mudar de modo (1 → 2 → 3 → 1). O LED aceso indica o
+   modo.
+3. **Modo 1:** carregar em B1 ou B2 para tocar o preset 1 ou 2.
+4. **Modo 2:** abrir um terminal série a 9600 baud e enviar, por exemplo,
+   `B1_440_500` (buzzer 1, 440 Hz, 500 ms).
+5. **Modo 3:** abrir `src/midi_para_trama.pyw`, escolher o ficheiro `.mid`, o
+   slot (1 ou 2) e a porta COM, e enviar. Depois do reinício da placa,
+   carregar em B3 até acender o LED3 e confirmar na aplicação.
+
 ## Modos de funcionamento
 
 O botão B3 percorre os modos pela ordem 1 → 2 → 3 → 1. Um LED indica o modo
 ativo (LED1 = modo 1, LED2 = modo 2, LED3 = modo 3). Mudar de modo interrompe
-a reprodução em curso e descarta comandos ou tramas incompletos.
+a reprodução em curso e descarta comandos ou tramas incompletos. B1 e B2 só
+atuam no modo 1.
 
 | Modo | Descrição |
 | --- | --- |
-| 1 – Presets | B1 toca o preset 1 e B2 toca o preset 2, guardados na EEPROM. Os três buzzers reproduzem as frequências dos eventos. |
+| 1 – Presets | B1 toca o preset 1 e B2 toca o preset 2, guardados na EEPROM. Os três buzzers reproduzem as frequências dos eventos. Carregar noutro botão de preset recomeça com a música escolhida. |
 | 2 – Live | O PC envia um ou mais comandos `B<buzzer>_<Hz>_<ms>` por UART. Cada comando toca no buzzer indicado sem guardar a nota; duração `0` pára esse buzzer. |
 | 3 – Gravação | O PC envia a trama binária gerada pelo conversor MIDI. A placa valida os eventos e o checksum e grava o slot 1 ou 2 na EEPROM. |
 
 ## Hardware
 
-Pinos usados no teste atual (placa Arduino com a mesma ligação do Tinkercad):
+### Placa final (PCB, entrega E3)
+
+Pinos do ATmega328P-PU (DIP-28, em socket) na placa final, tirados do
+esquemático `hardware/` (folha `ATmega.SchDoc`):
+
+| Função | Net | Pino AVR | Pino DIP-28 | Periférico |
+| --- | --- | --- | --- | --- |
+| Buzzer 1 | `BUZ1` | PD3 | 5 | Timer2 – OC2B |
+| Buzzer 2 | `BUZ2` | PD6 | 12 | Timer0 – OC0A |
+| Buzzer 3 | `BUZ3` | PB1 | 15 | Timer1 – OC1A |
+| Botão B1 (preset 1 no modo 1) | `BTN1` | PD2 | 4 | — |
+| Botão B2 (preset 2 no modo 1) | `BTN2` | PB0 | 14 | — |
+| Botão B3 (muda de modo) | `BTN3` | PD4 | 6 | — |
+| LED1 verde (modo 1) | `LED_G` | PD5 | 11 | — |
+| LED2 vermelho (modo 2) | `LED_R` | PB2 | 16 | — |
+| LED3 amarelo (modo 3) | `LED_Y` | PD7 | 13 | — |
+| UART RXD (← TXD do FT232) | — | PD0 | 2 | USART0 |
+| UART TXD (→ RXD do FT232) | — | PD1 | 3 | USART0 |
+| Cristal 16 MHz | — | PB6 / PB7 | 9 / 10 | XTAL1 / XTAL2 |
+| ISP (MOSI, MISO, SCK) | — | PB3 / PB4 / PB5 | 17 / 18 / 19 | SPI (conector J2) |
+| Reset | `Reset` | PC6 | 1 | — |
+
+#### Timers por buzzer
+
+Cada buzzer está ligado a uma saída de comparação de um timer diferente, para
+que cada um possa gerar a sua frequência em hardware:
+
+| Buzzer | Pino | Timer | Saída | Modo |
+| --- | --- | --- | --- | --- |
+| BUZ1 | PD3 | Timer2 (8 bits) | OC2B | CTC, toggle em comparação |
+| BUZ2 | PD6 | Timer0 (8 bits) | OC0A | CTC, toggle em comparação |
+| BUZ3 | PB1 | Timer1 (16 bits) | OC1A | CTC, toggle em comparação |
+
+- Frequência gerada: `f = F_CPU / (2 · N · (1 + OCRx))`, com `N` = prescaler.
+- O Timer1 (16 bits) dá mais resolução nas notas graves.
+- O Timer0 fica ocupado pelo BUZ2: não usar `millis()`, `delay()` nem
+  `tone()` da biblioteca Arduino (o firmware já não as usa).
+- A base de tempo das durações tem de vir de outro timer ou da interrupção de
+  um destes (ver [Limites atuais](#limites-atuais)).
+
+#### Circuito
+
+- **Alimentação:** USB-B (J1, 5 V) → fusível PTC 500 mA (F1, MF-MSMF050-2) →
+  díodo TVS SMAJ5.0A (D2) → MOSFET P DMG2305UX (Q2) contra inversão de
+  polaridade → net `VBUS`. Proteção ESD das linhas D+/D− com USBLC6-2SC6 (U1).
+- **USB-UART:** FT232RNL (IC1), com VCCIO a 5 V. RX/TX ligados ao ATmega por
+  resistências de 1 kΩ (R6, R7). O DTR, através de um condensador de 100 nF
+  (C7), faz o reset automático para carregar firmware.
+- **Reset:** pull-up de 10 kΩ (R10), díodo 1N4148W (D3) em paralelo
+  (proteção contra picos acima de VCC) e botão SW2.
+- **Botões (B1–B3):** pull-up externo de 10 kΩ (R1) e resistência série de
+  1 kΩ (R2) com condensador de 1 µF (C1) para GND: debounce RC por hardware
+  (τ ≈ 1 ms). Ativos a nível baixo.
+- **Buzzers:** três CEM-1206S passivos (BZ1), alimentados a 5 V e comandados
+  por transístores NPN MMBT3904 (Q1) com 1 kΩ na base (R8); díodo 1N4148W
+  (D1) em antiparalelo para a corrente de retorno.
+- **LEDs:** WP7113 verde, vermelho e amarelo com 1 kΩ (R3–R5), ≈ 3 mA.
+- **Programação:** conector ISP de 6 pinos (J2).
+- **PCB:** 2 camadas, 80 × 59,7 mm, desenhada em Altium; plano de VBUS no
+  top e de GND no bottom; 4 furos M3 (Ø 3,2 mm). Regras de desenho da Aula 07
+  (clearance 0,2 mm; pistas 0,25 mm sinal, 0,5 mm alimentação); DRC sem erros.
+
+### Protótipo de teste (Arduino Uno)
+
+Pinos usados no protótipo (mesma ligação do Tinkercad). **O firmware atual
+(`include/config.h`) ainda usa estes pinos**; tem de ser atualizado para os
+pinos da placa final antes de a programar.
 
 | Função | Pino Uno | Pino AVR |
 | --- | --- | --- |
-| Buzzer 1 — LOUDITY LD-BZEN-1201 | D8 | PB0 |
-| Buzzer 2 — LOUDITY LD-BZEN-1201 | D9 | PB1 |
-| Buzzer 3 — transdutor passivo | D10 | PB2 |
-| Botão 1 (música 1 no modo preset) | D2 | PD2 |
-| Botão 2 (música 2 no modo preset) | D3 | PD3 |
-| Botão 3 (muda de modo) | D4 | PD4 |
-| LED 1 (modo 1) | D5 | PD5 |
-| LED 2 (modo 2) | D6 | PD6 |
-| LED 3 (modo 3) | D7 | PD7 |
+| Buzzer 1 | D8 | PB0 |
+| Buzzer 2 | D9 | PB1 |
+| Buzzer 3 | D10 | PB2 |
+| Botão B1 | D2 | PD2 |
+| Botão B2 | D3 | PD3 |
+| Botão B3 | D4 | PD4 |
+| LED1 (modo 1) | D5 | PD5 |
+| LED2 (modo 2) | D6 | PD6 |
+| LED3 (modo 3) | D7 | PD7 |
 | UART RX/TX | D0/D1 | PD0/PD1 |
 
-- Microcontrolador: ATmega328P a 16 MHz.
-- Alimentação: USB (5 V).
-- Botões ligados a GND quando premidos; as entradas usam resistências pull-up
-  internas.
-- Buzzers 1, 2 e 3: LOUDITY LD-BZEN-1201, transdutores eletromagnéticos sem
-  oscilador, com ressonância nominal de cerca de 2,4 kHz e tensão nominal de
-  1,5 V, ligados aos pinos 8 e 9. O Timer2 gera a frequência pedida nestes
-  canais.
-- Os três LEDs indicam exclusivamente o modo ativo.
-- Placa final: PCB própria de 2 camadas, ≤ 80 × 60 mm, desenhada em Altium 365,
-  com ponte USB-UART (por exemplo CH340) e conector ISP.
-- Simulação do circuito em Tinkercad.
-- Usar buzzers passivos para reproduzir diferentes frequências.
-- Verificar a corrente exigida por cada buzzer e usar um transistor como driver
-  quando necessário; não exceder o limite de corrente dos GPIO.
+- Botões ligados a GND quando premidos, com as pull-ups internas.
+- Transdutores LOUDITY LD-BZEN-1201 (ressonância ≈ 2,4 kHz).
+- É obrigatório ligar a massa (GND) comum entre a placa e os buzzers.
 
 ## Comunicação UART
 
 Configuração: **9600 baud, 8 bits de dados, sem paridade, 1 stop bit (8-N-1)**.
-O Monitor Série deve usar 9600 baud.
+O terminal série deve usar 9600 baud. Ao mudar de modo, a placa envia
+`Modo <n>`.
 
 ### Modo live
 
@@ -83,24 +163,22 @@ Formato do comando:
 B<buzzer>_<frequência em Hz>_<duração em ms>
 ```
 
-Exemplo de teste perto da frequência de ressonância dos buzzers 1 e 2:
+Exemplo com dois buzzers ao mesmo tempo:
 
 ```text
-B1_2400_500 B2_2400_500
+B1_440_500 B2_660_500
 ```
 
 - Buzzer: `1` a `3`; frequência aceite: 100 Hz a 2400 Hz; duração: 50 ms a
   2000 ms.
-- O firmware aplica a frequência indicada nos três buzzers passivos.
-- Frequências como 100 Hz ou 200 Hz estão muito abaixo da ressonância dos
-  buzzers 1 e 2 e podem soar fracas ou ásperas; 2,4 kHz serve para verificar
-  primeiro o timbre na frequência nominal.
+- Frequências muito abaixo da ressonância dos buzzers (por exemplo 100 Hz a
+  200 Hz) podem soar fracas ou ásperas.
 - Separar comandos com espaços, tabulações ou Enter (LF/CRLF). Cada comando é
   processado assim que chega o separador, sem esperar pelo fim da linha.
 - Uma duração de `0` pára o buzzer indicado e ignora a frequência. Exemplo:
   `B2_100_0`.
-- Cada comando válido recebe `OK`; uma pausa recebe `OK: pausa`; comandos
-  inválidos recebem `ERRO`.
+- Respostas: `OK` para um comando válido, `OK: pausa` para uma pausa e
+  `ERRO: comando invalido` para um comando inválido.
 - O buffer aceita comandos até 31 caracteres; comandos maiores são rejeitados.
 
 ## Formato da trama de gravação
@@ -117,42 +195,46 @@ Os campos são transmitidos por ordem, um byte de cada vez:
 | Checksum | 1 byte | XOR de todos os bytes anteriores |
 
 - Cada preset aceita de 1 a 255 eventos. A nota MIDI `0` é uma pausa no buzzer
-  desse evento; as outras notas aceites são 60–95 (C4–B6).
+  desse evento; as outras notas aceites são 60–95 (C4–B6, ≈ 262–1976 Hz).
 - A aplicação permite escolher os slots 1 e 2, que correspondem aos botões B1 e
   B2 no modo 1.
 - A EEPROM só é atualizada depois de validar slot, comprimento, eventos e
   checksum. O slot fica inválido durante a escrita e só é marcado válido no
   fim.
-- A alteração do formato interno da EEPROM invalida os presets gravados pelo
+- Se a trama parar a meio durante mais de 2 s, a placa responde
+  `ERRO: timeout da trama MIDI` e volta a esperar um novo cabeçalho.
+- Respostas: `OK: musica <slot> gravada (<eventos> eventos)` em caso de
+  sucesso; `ERRO: comprimento de trama invalido` ou
+  `ERRO: trama MIDI invalida` em caso de erro.
+- No modo 1, tocar um slot vazio ou inválido responde
+  `ERRO: musica vazia ou invalida`.
+- A alteração do formato interno da EEPROM invalida os presets gravados por
   firmware anterior; depois de atualizar o firmware, voltar a gravar cada
   música que se pretende manter.
-- A placa responde `OK: musica <slot> gravada (<eventos> eventos)` ou `ERRO`.
 - O conversor necessita de `mido` e `pyserial` (`pip install mido pyserial`).
   Para abrir a aplicação gráfica sem uma janela CMD, executar
-  `src\midi_para_trama.pyw` (duplo clique no Windows). Executá-lo diretamente
-  com `python` continua a abrir uma consola, pois esse comando usa o
-  interpretador de consola.
-- Ao abrir a porta série, o Uno reinicia; carregar em B3 até selecionar o modo
-  3 quando a aplicação pedir. Fechar o Monitor Série antes de enviar. Para
-  aceitar tramas de até 255 eventos, carregar no Uno o firmware atualizado
-  (`pio run -e uno --target upload`); o conversor usa comprimento de dois bytes
-  (`LEN_H`, `LEN_L`), incompatível com o firmware anterior.
+  `src\midi_para_trama.pyw` (duplo clique no Windows).
+- Ao abrir a porta série, o Uno reinicia e volta ao modo 1; carregar em B3 até
+  selecionar o modo 3 quando a aplicação pedir. Fechar o Monitor Série antes
+  de enviar.
 
 ## Implementação
 
-- Firmware em C (`.c`): `main`, `buttons`, `buzzer`, `presets`,
-  `serial_modes` e `uart`. O programa começa em `main()` (inicialização e
-  ciclo infinito). O PlatformIO está configurado com o framework Arduino,
-  mas o firmware não usa as APIs Arduino.
-- `include/` – cabeçalhos com configuração e interfaces dos módulos.
+- Firmware em C: `main`, `buttons`, `buzzer`, `presets`, `serial_modes` e
+  `uart`. O programa começa em `main()` (inicialização e ciclo infinito sem
+  bloqueios).
+- `include/` – cabeçalhos com a configuração (`config.h`) e as interfaces dos
+  módulos.
 - GPIO, Timer2, UART e EEPROM são controlados diretamente pelos registos AVR
   e pela avr-libc. Não é usada nenhuma função da biblioteca Arduino
   (`Serial`, `EEPROM`, `millis`, `digitalWrite`, etc.).
-- Timer2 usa CTC, prescaler 8 e comparação a cada 20 μs para atualizar os
-  sinais dos três buzzers e fornecer a base de tempo do firmware.
+- Firmware atual (protótipo): o Timer2 usa CTC, prescaler 8 e comparação a
+  cada 20 μs para atualizar os sinais dos três buzzers por software e
+  fornecer a base de tempo. Na placa final, cada buzzer passa para o seu
+  timer (ver [Timers por buzzer](#timers-por-buzzer)).
 - `src/midi_para_trama.pyw` – conversor de ficheiros MIDI para a trama binária
-  recebida no modo 3. Tem 9600 baud fixos (igual ao firmware) e mostra a trama em
-  hexadecimal antes de a enviar.
+  recebida no modo 3. Usa 9600 baud fixos (igual ao firmware) e mostra a trama
+  em hexadecimal antes de a enviar.
 
 ## Fluxograma
 
@@ -165,7 +247,7 @@ flowchart TD
 
     E --> F{Botão B3 premido?}
     F -- SIM --> G[Avançar para o modo seguinte]
-    G --> H[Atualizar LEDs indicadores]
+    G --> H[Parar reprodução e atualizar LEDs]
     H --> E
 
     F -- NÃO --> I{Qual o modo ativo?}
@@ -193,42 +275,72 @@ flowchart TD
     U --> E
 ```
 
+## Testes
+
+Casos de teste a ensaiar no protótipo e, depois, na placa final. A coluna
+"Resultado" é preenchida durante os ensaios.
+
+| ID | Teste | Resultado esperado | Resultado |
+| --- | --- | --- | --- |
+| T01 | Ligar a placa por USB | LED1 aceso; UART envia `Modo 1` | |
+| T02 | Carregar em B3 três vezes | Modos 2, 3 e 1; um só LED aceso de cada vez | |
+| T03 | Modo 1: B1 e B2 com presets gravados | Toca o preset 1 / preset 2 nos 3 buzzers | |
+| T04 | Modo 1: slot vazio | `ERRO: musica vazia ou invalida` | |
+| T05 | Modo 1: desligar e voltar a ligar | Os presets mantêm-se (EEPROM) | |
+| T06 | Modo 2: `B1_440_500` | `OK` e 440 Hz durante 500 ms no buzzer 1 | |
+| T07 | Modo 2: `B1_440_500 B2_660_500 B3_880_500` | Os 3 buzzers tocam ao mesmo tempo | |
+| T08 | Modo 2: `B2_100_0` | `OK: pausa` e o buzzer 2 pára | |
+| T09 | Modo 2: `B4_440_500` ou `B1_50_500` | `ERRO: comando invalido` | |
+| T10 | Modo 3: trama válida para o slot 1 | `OK: musica 1 gravada (...)`; B1 toca a nova música | |
+| T11 | Modo 3: trama com checksum errado | `ERRO: trama MIDI invalida`; EEPROM não muda | |
+| T12 | Modo 3: trama interrompida a meio | `ERRO: timeout da trama MIDI` após 2 s | |
+| T13 | Mudar de modo durante a reprodução | A reprodução pára e o novo LED acende | |
+
 ## Limites atuais
 
 - 2 músicas guardadas na EEPROM (presets 1 e 2); cada slot ocupa 512 bytes:
   2 bytes de metadados e até 510 bytes de eventos compactados, totalizando
-  1024 dos 1024 bytes disponíveis.
+  os 1024 bytes da EEPROM do ATmega328P.
 - Máximo de 255 eventos por música. A trama UART transporta os eventos em
   3 bytes cada; o firmware compacta-os para 2 bytes por evento na EEPROM.
-- Gama de frequências live aceite: 100 Hz a 2400 Hz. Nos buzzers 1 e 2, o
-  volume/resposta depende da frequência; a ressonância nominal é cerca de
-  2,4 kHz, pelo que 100–200 Hz está muito abaixo do ponto de maior resposta.
-- Os três canais usam buzzers passivos e reproduzem a altura indicada pelas
-  notas dos presets.
-- Timer2 é usado pelo firmware para os três buzzers e deixa de estar disponível
-  para outras funções que dependam desse temporizador.
-- A frequência/timbre deve ser confirmada com os buzzers e os drivers finais;
-  os três canais recebem ondas quadradas geradas por software numa interrupção
-  de 20 μs.
-- A EEPROM do ATmega328P tem 1 KB; os dois slots usam 1024 bytes.
+- Gama de frequências no modo live: 100 Hz a 2400 Hz. Nos presets, as notas
+  MIDI 60–95 correspondem a ≈ 262–1976 Hz.
+- O volume e o timbre dependem da frequência e do buzzer; devem ser
+  confirmados com os buzzers e drivers finais.
+- Na placa final os três timers (Timer0, Timer1 e Timer2) ficam ocupados pelos
+  buzzers; não há timers livres para outras funções.
+- Firmware ainda com os pinos do protótipo: falta atualizar `config.h`,
+  `buttons.c` e `buzzer.c` para os pinos da placa final.
 - A EEPROM tem um número limitado de ciclos de escrita; evitar regravações
   desnecessárias.
+
+## Decisões em aberto
+
+- Forma de parar uma música no modo 1 sem mudar de modo (atualmente pára ao
+  mudar de modo com B3).
+- Mudança automática para o modo 3 ao receber o cabeçalho `0xAA` nos modos 1
+  e 2 (evita carregar em B3 depois do reinício da placa) — em teste.
+- Respostas da UART: manter `OK`/`ERRO` com texto ou passar a ACK/NACK.
+- Gama de frequências do modo live: manter 100–2400 Hz ou alinhar com a gama
+  das notas MIDI (≈ 262–1976 Hz).
 
 ## Estrutura do repositório
 
 ```text
 .
-├── docs/        # requisitos, estado da arte e documentação do projeto
-├── include/     # configuração e interfaces C
-├── src/         # firmware C e conversor MIDI em Python
+├── docs/            # requisitos, estado da arte, casos de uso e PDFs das entregas
+├── hardware/        # projeto Altium: esquemáticos, PCB, bibliotecas e BOM
+├── production/      # Gerbers, NC Drill, pick-and-place e relatório DRC
+├── include/         # configuração e interfaces C
+├── src/             # firmware C e conversor MIDI em Python
 ├── platformio.ini
 └── README.md
 ```
 
 ## Compilar e carregar
 
-Toolchain: PlatformIO com avr-gcc e framework Arduino selecionado no
-`platformio.ini` (placa Uno), ATmega328P a 16 MHz. Na raiz do projeto:
+Toolchain: PlatformIO com avr-gcc (placa `uno`), ATmega328P a 16 MHz. Na raiz
+do projeto:
 
 ```powershell
 pio run -e uno
@@ -239,9 +351,15 @@ O comando de upload usa a porta predefinida pelo PlatformIO. Para selecionar
 uma porta específica, acrescentar `--upload-port COM3` (substituir pela porta
 ligada à placa).
 
-## Prazos
+## Entregas
 
-- E1: 26/10/2026 (tag `E1` no Git)
-- E2: 05/11/2026
-- E3: 14/12/2026
-- PF: 28/01/2027
+Todas as entregas são feitas neste repositório, com a tag da entrega, até às
+23h59 da data indicada.
+
+| Entrega | Data | Tag | Ficheiro | Estado |
+| --- | --- | --- | --- | --- |
+| E1 – Problem statement e planeamento | 02/11/2026 | `E1` | `docs/E1_Grupo08.pdf` | Entregue |
+| E2 – Análise e design (apresentação) | 19/11/2026 | `E2` | `docs/E2_g8.pdf` | Entregue |
+| E3 – Esquemático, PCB e ficheiros de fabrico | 14/12/2026 | `E3` | `hardware/`, `production/` | Em curso |
+| T1 – Teste escrito (individual) | 08/01/2027, 09:00 | — | — | — |
+| PF – Projeto final e demonstração | 29/01/2027 | `PF` | `firmware/`, `docs/`, `presentation/` | Por fazer |
