@@ -25,12 +25,6 @@ void uart_write(uint8_t value) {
   UDR0 = value;
 }
 
-void uart_write_string(const char *text) {
-  while (*text != '\0') {
-    uart_write((uint8_t)*text++);
-  }
-}
-
 void uart_write_string_P(const char *text) {
   uint8_t value;
   while ((value = pgm_read_byte(text++)) != '\0') {
@@ -48,10 +42,4 @@ void uart_write_u16(uint16_t value) {
   while (length > 0U) {
     uart_write((uint8_t)digits[--length]);
   }
-}
-
-void uart_write_line(const char *text) {
-  uart_write_string(text);
-  uart_write('\r');
-  uart_write('\n');
 }
