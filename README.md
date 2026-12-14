@@ -122,7 +122,7 @@ que cada um possa gerar a sua frequência em hardware:
   (D1) em antiparalelo para a corrente de retorno.
 - **LEDs:** WP7113 verde, vermelho e amarelo com 1 kΩ (R3–R5), ≈ 3 mA.
 - **Programação:** conector ISP de 6 pinos (J2).
-- **PCB:** 2 camadas, 80 × 59,7 mm, desenhada em Altium; plano de VBUS no
+- **PCB:** 2 camadas, 80 × 52 mm, desenhada em Altium; plano de VBUS no
   top e de GND no bottom; 4 furos M3 (Ø 3,2 mm). Regras de desenho da Aula 07
   (clearance 0,2 mm; pistas 0,25 mm sinal, 0,5 mm alimentação); DRC sem erros.
 
@@ -244,14 +244,14 @@ flowchart TD
     B --> C[Configurar UART, EEPROM, botões, LEDs e buzzers]
     C --> D[Selecionar modo 1]
     D --> E[Executar ciclo principal]
-
+ 
     E --> F{Botão B3 premido?}
     F -- SIM --> G[Avançar para o modo seguinte]
     G --> H[Parar reprodução e atualizar LEDs]
     H --> E
-
+ 
     F -- NÃO --> I{Qual o modo ativo?}
-
+ 
     I -- Modo 1 --> J{Botão B1 ou B2 premido?}
     J -- B1 --> K[Ler preset 1 da EEPROM]
     J -- B2 --> L[Ler preset 2 da EEPROM]
@@ -259,14 +259,14 @@ flowchart TD
     K --> M[Reproduzir música nos 3 buzzers]
     L --> M
     M --> E
-
+ 
     I -- Modo 2 --> N[Receber comando UART]
     N --> O{Comando válido?}
     O -- SIM --> P[Ativar ou parar buzzer indicado]
     O -- NÃO --> Q[Enviar mensagem de erro]
     P --> E
     Q --> E
-
+ 
     I -- Modo 3 --> R[Receber trama MIDI por UART]
     R --> S{Trama válida?}
     S -- SIM --> T[Gravar preset na EEPROM]
@@ -330,7 +330,7 @@ Casos de teste a ensaiar no protótipo e, depois, na placa final. A coluna
 .
 ├── docs/            # requisitos, estado da arte, casos de uso e PDFs das entregas
 ├── hardware/        # projeto Altium: esquemáticos, PCB, bibliotecas e BOM
-├── production/      # Gerbers, NC Drill, pick-and-place e relatório DRC
+├── production/      # Gerber X2, NC Drill, BOM, pick-and-place, STEP, relatórios DRC/ERC e drill guide
 ├── include/         # configuração e interfaces C
 ├── src/             # firmware C e conversor MIDI em Python
 ├── platformio.ini
@@ -360,7 +360,7 @@ Todas as entregas são feitas neste repositório, com a tag da entrega, até às
 | --- | --- | --- | --- | --- |
 | E1 – Problem statement e planeamento | 02/11/2026 | `E1` | `docs/E1_Grupo08.pdf` | Entregue |
 | E2 – Análise e design (apresentação) | 19/11/2026 | `E2` | `docs/E2_g8.pdf` | Entregue |
-| E3 – Esquemático, PCB e ficheiros de fabrico | 14/12/2026 | `E3` | `hardware/`, `production/` | Em curso |
+| E3 – Esquemático, PCB e ficheiros de fabrico | 14/12/2026 | `E3` | `hardware/`, `production/`, `docs/ldh_g08_esquematico.pdf` | Entregue |
 | T1 – Teste escrito (individual) | 08/01/2027, 09:00 | — | — | — |
 | PF – Projeto final e demonstração | 29/01/2027 | `PF` | `firmware/`, `docs/`, `presentation/` | Por fazer |
 
