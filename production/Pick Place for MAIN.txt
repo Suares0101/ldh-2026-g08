@@ -1,0 +1,71 @@
+Altium Designer Pick and Place Locations
+C:\Users\Luís\Desktop\ldh_g08_atmega\Project Outputs for ldh_g08\Pick Place for MAIN.txt
+
+========================================================================================================================
+File Design Information:
+
+Date:       14/12/26
+Time:       19:21
+Revision:   Not in VersionControl
+Variant:    No variations
+Units used: mm
+
+Designator Comment         Layer    Footprint                          Center-X(mm) Center-Y(mm) Rotation Description                                                                                                  
+D3         1N4148W-7-F     TopLayer DIOD-SOD123-2_V                    29.3750      24.5000      0        "Fast Switching Diode, 100 V, 0.15 A, -65 to 150 degC, 2-Pin?SOD123, RoHS, Tape and Reel"                    
+BZ1_BU3    CEM-1206S       TopLayer CUI_CEM-1206S                      67.2000      14.4000      90       "12 mm, 5 V, 85 dB, Through Hole, Sealed, Magnetic Audio Transducer Buzzer"                                  
+BZ1_BU2    CEM-1206S       TopLayer CUI_CEM-1206S                      66.7000      30.3700      90       "12 mm, 5 V, 85 dB, Through Hole, Sealed, Magnetic Audio Transducer Buzzer"                                  
+BZ1_BU1    CEM-1206S       TopLayer CUI_CEM-1206S                      66.1000      43.8000      90       "12 mm, 5 V, 85 dB, Through Hole, Sealed, Magnetic Audio Transducer Buzzer"                                  
+SW1_BT3    B3F-1000        TopLayer OMRON-B3F-1000-4_V                 48.7000      48.4000      180      "Tactile Switch, SPST-NO, 0.05 A, 5 to 24 V, -25 to 70 degC, 4-Pin THD, RoHS, Bulk"                          
+SW1_BT2    B3F-1000        TopLayer OMRON-B3F-1000-4_V                 36.7000      48.4000      180      "Tactile Switch, SPST-NO, 0.05 A, 5 to 24 V, -25 to 70 degC, 4-Pin THD, RoHS, Bulk"                          
+SW1_BT1    B3F-1000        TopLayer OMRON-B3F-1000-4_V                 26.0000      48.3000      180      "Tactile Switch, SPST-NO, 0.05 A, 5 to 24 V, -25 to 70 degC, 4-Pin THD, RoHS, Bulk"                          
+R8_BU3     RC0603FR-071KL  TopLayer FP-RC0603-0_55-IPC_C               76.7000      10.7000      90       "RES 1K OHM 1% 1/10W 0603"                                                                                   
+R8_BU2     RC0603FR-071KL  TopLayer FP-RC0603-0_55-IPC_C               76.7000      24.8700      90       "RES 1K OHM 1% 1/10W 0603"                                                                                   
+R8_BU1     RC0603FR-071KL  TopLayer FP-RC0603-0_55-IPC_C               76.7000      38.3700      90       "RES 1K OHM 1% 1/10W 0603"                                                                                   
+R2_BT3     RC0603FR-071KL  TopLayer FP-RC0603-0_55-IPC_C               48.7000      42.2999      180      "RES 1K OHM 1% 1/10W 0603"                                                                                   
+R2_BT2     RC0603FR-071KL  TopLayer FP-RC0603-0_55-IPC_C               37.2000      42.5999      180      "RES 1K OHM 1% 1/10W 0603"                                                                                   
+R2_BT1     RC0603FR-071KL  TopLayer FP-RC0603-0_55-IPC_C               26.7000      42.6000      180      "RES 1K OHM 1% 1/10W 0603"                                                                                   
+R1_BT3     RC0603FR-0710KL TopLayer FP-RC0603-0_55-IPC_C               45.3233      42.2999      0        "RES 10K OHM 1% 1/10W 0603"                                                                                  
+R1_BT2     RC0603FR-0710KL TopLayer FP-RC0603-0_55-IPC_C               34.1000      42.5999      180      "RES 10K OHM 1% 1/10W 0603"                                                                                  
+R1_BT1     RC0603FR-0710KL TopLayer FP-RC0603-0_55-IPC_C               23.0233      42.4999      0        "RES 10K OHM 1% 1/10W 0603"                                                                                  
+Q1_BU3     MMBT3904LT1G    TopLayer ONSC-SOT-23-3-318-08_V             76.7000      15.3700      90       "General Purpose Transistor, NPN Silicon, 3-Pin SOT-23, Pb-Free, Tape and Reel"                              
+Q1_BU2     MMBT3904LT1G    TopLayer ONSC-SOT-23-3-318-08_V             76.7000      28.8700      90       "General Purpose Transistor, NPN Silicon, 3-Pin SOT-23, Pb-Free, Tape and Reel"                              
+Q1_BU1     MMBT3904LT1G    TopLayer ONSC-SOT-23-3-318-08_V             76.7000      42.3700      90       "General Purpose Transistor, NPN Silicon, 3-Pin SOT-23, Pb-Free, Tape and Reel"                              
+D1_BU3     1N4148W-7-F     TopLayer DIOD-SOD123-2_V                    76.7000      20.4000      90       "Fast Switching Diode, 100 V, 0.15 A, -65 to 150 degC, 2-Pin?SOD123, RoHS, Tape and Reel"                    
+D1_BU2     1N4148W-7-F     TopLayer DIOD-SOD123-2_V                    76.7000      33.8700      90       "Fast Switching Diode, 100 V, 0.15 A, -65 to 150 degC, 2-Pin?SOD123, RoHS, Tape and Reel"                    
+D1_BU1     1N4148W-7-F     TopLayer DIOD-SOD123-2_V                    76.7000      47.3700      90       "Fast Switching Diode, 100 V, 0.15 A, -65 to 150 degC, 2-Pin?SOD123, RoHS, Tape and Reel"                    
+C1_BT3     885012206076    TopLayer WCAP-CSGP_0603_L1.6W0.8H0.8_Reflow 52.0500      42.2999      0        "Ceramic Capacitor, Multilayer, Ceramic, 50V, 10% +Tol, 10% -Tol, X7R, 15% TC, 0.1uF, Surface Mount, 0603"   
+C1_BT2     885012206076    TopLayer WCAP-CSGP_0603_L1.6W0.8H0.8_Reflow 40.6000      42.4999      0        "Ceramic Capacitor, Multilayer, Ceramic, 50V, 10% +Tol, 10% -Tol, X7R, 15% TC, 0.1uF, Surface Mount, 0603"   
+C1_BT1     885012206076    TopLayer WCAP-CSGP_0603_L1.6W0.8H0.8_Reflow 30.1000      42.6999      0        "Ceramic Capacitor, Multilayer, Ceramic, 50V, 10% +Tol, 10% -Tol, X7R, 15% TC, 0.1uF, Surface Mount, 0603"   
+J2         M20-9980346     TopLayer HARWIN_M20-9980346                 10.6000      47.3000      0        ""                                                                                                           
+SW1        B3F-1000        TopLayer OMRON-B3F-1000-4_V                 32.3000      11.6000      0        "Tactile Switch, SPST-NO, 0.05 A, 5 to 24 V, -25 to 70 degC, 4-Pin THD, RoHS, Bulk"                          
+R4         RC0603FR-0710KL TopLayer FP-RC0603-0_55-IPC_C               25.2000      23.4000      270      "RES 10K OHM 1% 1/10W 0603"                                                                                  
+Q1         DMG2305UX-13    TopLayer FP-SOT23-MFG                       30.1000      20.1000      90       "MOSFET P-CH 20V 4.2A SOT23"                                                                                 
+C3         885012206095    TopLayer WCAP-CSGP_0603_L1.6W0.8H0.8_Reflow 23.6000      18.4000      180      "Ceramic Capacitor, Multilayer, Ceramic, 50V, 10% +Tol, 10% -Tol, X7R, 15% TC, 0.1uF, Surface Mount, 0603"   
+C6         885012107010    TopLayer WCAP-CSGP_0805_L2W1.25H1.25        34.7000      23.8500      90       "10µF ±20% 10V Ceramic Capacitor X5R 0805 (2012 Metric)"                                                     
+C4         885012206095    TopLayer WCAP-CSGP_0603_L1.6W0.8H0.8_Reflow 23.4000      16.4000      180      "Ceramic Capacitor, Multilayer, Ceramic, 50V, 10% +Tol, 10% -Tol, X7R, 15% TC, 0.1uF, Surface Mount, 0603"   
+C10        885012107010    TopLayer WCAP-CSGP_0805_L2W1.25H1.25        52.2000      39.8000      270      "10µF ±20% 10V Ceramic Capacitor X5R 0805 (2012 Metric)"                                                     
+C9         885012206095    TopLayer WCAP-CSGP_0603_L1.6W0.8H0.8_Reflow 6.5001       16.5000      270      "Ceramic Capacitor, Multilayer, Ceramic, 50V, 10% +Tol, 10% -Tol, X7R, 15% TC, 0.1uF, Surface Mount, 0603"   
+Y1         830034122       TopLayer XTAL_830034122                     32.1000      38.3000      180      "16 MHz Â±20ppm Crystal 12pF 40 Ohms HC-49/US"                                                               
+U2         ATmega328P-PU   TopLayer 28P3                               41.7500      30.9100      90       "8-bit AVR Microcontroller, 32KB Flash, 1KB EEPROM, 2KB SRAM, 28-pin PDIP, Industrial Grade (-40°C to 85°C)" 
+U1         USBLC6-2SC6     TopLayer SOT95P280X145-6N                   17.9000      45.2000      0        "17V Clamp 5A (8/20Âµs) Ipp Tvs Diode Surface Mount SOT-23-6"                                                
+R5         RC0603FR-0710KL TopLayer FP-RC0603-0_55-IPC_C               34.6000      18.9000      90       "RES 10K OHM 1% 1/10W 0603"                                                                                  
+R6         RC0603FR-071KL  TopLayer RESC1607X60N                       23.4650      14.7000      0        "1 kOhms Â±1% 0.1W, 1/10W Chip Resistor 0603 (1608 Metric) Moisture Resistant Thick Film"                    
+R7         RC0603FR-071KL  TopLayer RESC1607X60N                       23.3000      10.1000      0        "1 kOhms Â±1% 0.1W, 1/10W Chip Resistor 0603 (1608 Metric) Moisture Resistant Thick Film"                    
+R15        RC0603FR-071KL  TopLayer FP-RC0603-0_55-IPC_C               47.3000      18.0233      270      "RES 1K OHM 1% 1/10W 0603"                                                                                   
+R14        RC0603FR-071KL  TopLayer FP-RC0603-0_55-IPC_C               39.9999      17.9999      270      "RES 1K OHM 1% 1/10W 0603"                                                                                   
+R16        RC0603FR-071KL  TopLayer FP-RC0603-0_55-IPC_C               54.9000      18.1000      270      "RES 1K OHM 1% 1/10W 0603"                                                                                   
+LED3       WP7113SGD       TopLayer KING-WP7113SGD_V                   54.4000      12.0300      270      "LED Green, 62.5 mW, 25 mA, -40 to 85 degC, 2-Pin THD, RoHS, Bulk"                                           
+LED1       WP7113SRD/J4    TopLayer KING-WP7113SRDD_V                  39.9001      11.9000      270      "The Super Bright Red Source Color Device, 1.85 V, -40 to 85 degC, 2-Pin THD, RoHS, Tape and Reel"           
+LED2       WP7113SYD       TopLayer KING-WP7113SYD_V                   47.6000      12.0300      270      "The Super Bright Yellow Device, 2 V, -40 to 85 degC, 2-Pin THD, RoHS, Tape and Reel"                        
+J1         61729-1011BLF   TopLayer FCI-61729-1011BLF_V                17.8550      30.7200      270      "USB Receptacle B Type, Right Angle, -40 to 85 degC, 4-Pin THD, RoHS, Tube"                                  
+IC1        FT232RNL-REEL   TopLayer FP-FT232RNL-REEL-MFG               12.4000      14.7750      180      "FT232RNL-REEL Integrated Circuit Interface USB-UART; RS-232; 12Mbs; 3, 3v-5.25V; -40+85 deg.C; SMD; SSOP28" 
+F1         MF-MSMF050-2    TopLayer FP-MF-MSMF050-2-MFG                9.6000       41.1000      0        "PTC RESET FUSE 15V 500MA 1812"                                                                              
+D1         SMAJ5.0A        TopLayer DIOM5026X229N                      17.9000      40.7000      180      "A 5.0V, 400W, uni-directional, SMA pkg TVS Diode"                                                           
+C13        885012006052    TopLayer WCAP-CSGP_0603_L1.6W0.8H0.8_Reflow 43.0500      38.3000      0        "Cap Ceramic 15pF 50V C0G 5% Pad SMD 0603 125C T/R"                                                          
+C14        885012006052    TopLayer WCAP-CSGP_0603_L1.6W0.8H0.8_Reflow 47.6000      38.6000      0        "Cap Ceramic 15pF 50V C0G 5% Pad SMD 0603 125C T/R"                                                          
+C2         885012206095    TopLayer WCAP-CSGP_0603_L1.6W0.8H0.8_Reflow 56.9000      40.8000      270      "Ceramic Capacitor, Multilayer, Ceramic, 50V, 10% +Tol, 10% -Tol, X7R, 15% TC, 0.1uF, Surface Mount, 0603"   
+C8         885012206095    TopLayer WCAP-CSGP_0603_L1.6W0.8H0.8_Reflow 42.2000      23.6000      90       "Ceramic Capacitor, Multilayer, Ceramic, 50V, 10% +Tol, 10% -Tol, X7R, 15% TC, 0.1uF, Surface Mount, 0603"   
+C1         885012206095    TopLayer WCAP-CSGP_0603_L1.6W0.8H0.8_Reflow 56.2500      44.9000      0        "Ceramic Capacitor, Multilayer, Ceramic, 50V, 10% +Tol, 10% -Tol, X7R, 15% TC, 0.1uF, Surface Mount, 0603"   
+C5         885012206095    TopLayer WCAP-CSGP_0603_L1.6W0.8H0.8_Reflow 22.8000      25.5000      90       "Ceramic Capacitor, Multilayer, Ceramic, 50V, 10% +Tol, 10% -Tol, X7R, 15% TC, 0.1uF, Surface Mount, 0603"   
+C12        885012206095    TopLayer WCAP-CSGP_0603_L1.6W0.8H0.8_Reflow 21.6000      21.0000      180      "Ceramic Capacitor, Multilayer, Ceramic, 50V, 10% +Tol, 10% -Tol, X7R, 15% TC, 0.1uF, Surface Mount, 0603"   
+C7         885012206095    TopLayer WCAP-CSGP_0603_L1.6W0.8H0.8_Reflow 23.2500      12.7000      180      "Ceramic Capacitor, Multilayer, Ceramic, 50V, 10% +Tol, 10% -Tol, X7R, 15% TC, 0.1uF, Surface Mount, 0603"   

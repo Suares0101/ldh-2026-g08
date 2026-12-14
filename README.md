@@ -363,3 +363,15 @@ Todas as entregas são feitas neste repositório, com a tag da entrega, até às
 | E3 – Esquemático, PCB e ficheiros de fabrico | 14/12/2026 | `E3` | `hardware/`, `production/` | Em curso |
 | T1 – Teste escrito (individual) | 08/01/2027, 09:00 | — | — | — |
 | PF – Projeto final e demonstração | 29/01/2027 | `PF` | `firmware/`, `docs/`, `presentation/` | Por fazer |
+
+## E3 – Esquemático, PCB e fabrico
+
+- Esquemático e PCB (Altium): `hardware/`
+- Esquemático em PDF: `docs/ldh_g08_esquematico.pdf`
+- Fabrico (Gerber X2, NC Drill, BOM, pick-and-place, STEP): `production/`
+- DRC: 0 violações (`production/Design Rule Check - MAIN.html`)
+- ERC: 0 erros, 57 avisos justificados (`production/ERC_report.txt`):
+  - Power objects GND/VBUS reduzidos a nível local (normal em esquema hierárquico)
+  - Portos com tipo "Unspecified"
+  - Redes com vários nomes nos canais repetidos BT1–3 e BZ1–3 (normal com canais)
+  - Pinos/portos fora da grelha (apenas estético)

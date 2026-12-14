@@ -1,2 +1,11 @@
 .pio/
 .vscode/
+History/
+__Previews/
+Project Logs for*/
+Project Outputs for Components/
+*.Cam
+*.PrjPcbStructure
+*.SchDocPreview
+*.PcbDocPreview
+*.LOG

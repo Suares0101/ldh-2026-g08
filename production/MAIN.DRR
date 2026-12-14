@@ -1,0 +1,23 @@
+----------------------------------------------------------------------------------------------------------------------------------
+NCDrill File Report For: MAIN.PcbDoc   14/12/2026  19:21:05
+----------------------------------------------------------------------------------------------------------------------------------
+
+Layer Pair : Top Layer to Bottom Layer
+ASCII RoundHoles File : MAIN.TXT
+
+Tool       Hole Size               Hole Tolerance               Hole Type       Hole Count   Plated         Tool Travel
+----------------------------------------------------------------------------------------------------------------------------------
+T1      0.3mm (12mil)                                             Round             1         PTH        0.00mm (0.00inch)
+T2      0.4mm (16mil)                                             Round             19        PTH        231.42mm (9.11inch)
+T3      0.711mm (28mil)                                           Round             1         PTH        0.00mm (0.00inch)
+T4      0.889mm (35mil)                                           Round             6         PTH        22.12mm (0.87inch)
+T5      0.9mm (35mil)                                             Round             34        PTH        182.56mm (7.19inch)
+T6      0.92mm (36mil)                                            Round             4         PTH        6.50mm (0.26inch)
+T7      1mm (39mil)                                               Round             16        PTH        115.89mm (4.56inch)
+T8      1.07mm (42mil)                                            Round             6         PTH        15.24mm (0.60inch)
+T9      2.3mm (91mil)                                             Round             2         PTH        12.04mm (0.47inch)
+T10     3.2mm (126mil)                                            Round             4         NPTH       119.72mm (4.71inch)
+----------------------------------------------------------------------------------------------------------------------------------
+Totals                                                                              93
+
+Total Processing Time (hh:mm:ss) : 00:00:00

@@ -1,0 +1,59 @@
+Class	Document	Source	Message	Time	Date	No.
+
+[Warning]	Botoes.SchDoc	Compiler	Global Power-Object GND at 3800mil,2800mil has been reduced to local level by presence of port at 3363.977mil,2800mil	19:50:00	14/12/2026	1
+[Warning]	LEDs.SchDoc	Compiler	Global Power-Object GND at 3800mil,2800mil has been reduced to local level by presence of port at 3363.977mil,2800mil	19:50:00	14/12/2026	2
+[Warning]	USB-B.SchDoc	Compiler	Global Power-Object GND at 4000mil,1900mil has been reduced to local level by presence of port at 3563.977mil,1900mil	19:50:00	14/12/2026	3
+[Warning]	UART.SchDoc	Compiler	Global Power-Object GND at 7700mil,2100mil has been reduced to local level by presence of port at 7263.977mil,2100mil	19:50:00	14/12/2026	4
+[Warning]	Buzzer.SchDoc	Compiler	Global Power-Object GND at 7700mil,3300mil has been reduced to local level by presence of port at 7263.977mil,3300mil	19:50:00	14/12/2026	5
+[Warning]	ATmega.SchDoc	Compiler	Global Power-Object GND at 9400mil,2400mil has been reduced to local level by presence of port at 8963.977mil,2400mil	19:50:00	14/12/2026	6
+[Warning]	Botoes.SchDoc	Compiler	Global Power-Object VBUS at 3800mil,2600mil has been reduced to local level by presence of port at 3363.977mil,2600mil	19:50:00	14/12/2026	7
+[Warning]	USB-B.SchDoc	Compiler	Global Power-Object VBUS at 4000mil,1700mil has been reduced to local level by presence of port at 3563.977mil,1700mil	19:50:00	14/12/2026	8
+[Warning]	UART.SchDoc	Compiler	Global Power-Object VBUS at 7700mil,1900mil has been reduced to local level by presence of port at 7263.977mil,1900mil	19:50:00	14/12/2026	9
+[Warning]	Buzzer.SchDoc	Compiler	Global Power-Object VBUS at 7700mil,3100mil has been reduced to local level by presence of port at 7263.977mil,3100mil	19:50:00	14/12/2026	10
+[Warning]	ATmega.SchDoc	Compiler	Global Power-Object VBUS at 9400mil,2200mil has been reduced to local level by presence of port at 8963.977mil,2200mil	19:50:00	14/12/2026	11
+[Warning]	UART.SchDoc	Compiler	GND contains Input Pin and Unspecified Port objects (Pin IC1-26, Port GND).	19:50:00	14/12/2026	12
+[Warning]	USB-B.SchDoc	Compiler	GND contains IO Pin and Power Pin objects (Pin D2-2, Pin IC1-7, Pin IC1-18, Pin IC1-21, Pin IC1-25, Pin U1-2, Pin U2-8, Pin U2-22).	19:50:00	14/12/2026	13
+[Warning]	USB-B.SchDoc	Compiler	GND contains IO Pin and Unspecified Port objects (Pin D2-2, Port GND).	19:50:00	14/12/2026	14
+[Warning]	UART.SchDoc	Compiler	Net NetIC1_5 has no driving source (Pin IC1-5, Pin R7-1)	19:50:00	14/12/2026	15
+[Warning]	UART.SchDoc	Compiler	NetIC1_2 contains Output Pin and Unspecified Port objects (Pin IC1-2, Port Reset).	19:50:00	14/12/2026	16
+[Warning]	UART.SchDoc	Compiler	NetIC1_15 contains IO Pin and Unspecified Port objects (Pin IC1-15, Port D+).	19:50:00	14/12/2026	17
+[Warning]	UART.SchDoc	Compiler	NetIC1_16 contains IO Pin and Unspecified Port objects (Pin IC1-16, Port D-).	19:50:00	14/12/2026	18
+[Warning]	MAIN.SchDoc	Compiler	Nets Wire BTN1 has multiple names (Net Label BTN1 (2), Sheet Entry BT1-BTN(Passive), Sheet Entry U_ATmega-BTN1(Passive))	19:50:00	14/12/2026	19
+[Warning]	MAIN.SchDoc	Compiler	Nets Wire BTN2 has multiple names (Net Label BTN2 (2), Sheet Entry BT2-BTN(Passive), Sheet Entry U_ATmega-BTN2(Passive))	19:50:00	14/12/2026	20
+[Warning]	MAIN.SchDoc	Compiler	Nets Wire BTN3 has multiple names (Net Label BTN3 (2), Sheet Entry BT3-BTN(Passive), Sheet Entry U_ATmega-BTN3(Passive))	19:50:00	14/12/2026	21
+[Warning]	MAIN.SchDoc	Compiler	Nets Wire BUZ1 has multiple names (Net Label BUZ1 (2), Sheet Entry BU1-BUZ(Passive), Sheet Entry U_ATmega-BUZ1(Passive))	19:50:00	14/12/2026	22
+[Warning]	MAIN.SchDoc	Compiler	Nets Wire BUZ2 has multiple names (Net Label BUZ2 (2), Sheet Entry BU2-BUZ(Passive), Sheet Entry U_ATmega-BUZ2(Passive))	19:50:00	14/12/2026	23
+[Warning]	MAIN.SchDoc	Compiler	Nets Wire BUZ3 has multiple names (Net Label BUZ3 (2), Sheet Entry BU3-BUZ(Passive), Sheet Entry U_ATmega-BUZ3(Passive))	19:50:00	14/12/2026	24
+[Warning]	USB-B.SchDoc	Compiler	NetU1_4 contains IO Pin and Unspecified Port objects (Pin U1-4, Port D+).	19:50:00	14/12/2026	25
+[Warning]	USB-B.SchDoc	Compiler	NetU1_6 contains IO Pin and Unspecified Port objects (Pin U1-6, Port D-).	19:50:00	14/12/2026	26
+[Warning]	ATmega.SchDoc	Compiler	NetU2_2 contains IO Pin and Unspecified Port objects (Pin U2-2, Port TXD-RXD).	19:50:00	14/12/2026	27
+[Warning]	ATmega.SchDoc	Compiler	NetU2_3 contains IO Pin and Unspecified Port objects (Pin U2-3, Port RXD-TXD).	19:50:00	14/12/2026	28
+[Warning]	ATmega.SchDoc	Compiler	NetU2_4 contains IO Pin and Unspecified Port objects (Pin U2-4, Port BTN1).	19:50:00	14/12/2026	29
+[Warning]	ATmega.SchDoc	Compiler	NetU2_5 contains IO Pin and Unspecified Port objects (Pin U2-5, Port BUZ1).	19:50:00	14/12/2026	30
+[Warning]	ATmega.SchDoc	Compiler	NetU2_6 contains IO Pin and Unspecified Port objects (Pin U2-6, Port BTN3).	19:50:00	14/12/2026	31
+[Warning]	ATmega.SchDoc	Compiler	NetU2_11 contains IO Pin and Unspecified Port objects (Pin U2-11, Port LED_G).	19:50:00	14/12/2026	32
+[Warning]	ATmega.SchDoc	Compiler	NetU2_12 contains IO Pin and Unspecified Port objects (Pin U2-12, Port BUZ2).	19:50:00	14/12/2026	33
+[Warning]	ATmega.SchDoc	Compiler	NetU2_13 contains IO Pin and Unspecified Port objects (Pin U2-13, Port LED_Y).	19:50:00	14/12/2026	34
+[Warning]	ATmega.SchDoc	Compiler	NetU2_14 contains IO Pin and Unspecified Port objects (Pin U2-14, Port BTN2).	19:50:00	14/12/2026	35
+[Warning]	ATmega.SchDoc	Compiler	NetU2_15 contains IO Pin and Unspecified Port objects (Pin U2-15, Port BUZ3).	19:50:00	14/12/2026	36
+[Warning]	ATmega.SchDoc	Compiler	NetU2_16 contains IO Pin and Unspecified Port objects (Pin U2-16, Port LED_R).	19:50:00	14/12/2026	37
+[Warning]	Botoes.SchDoc	Compiler	Off grid Port GND at 3363.977mil,2800mil	19:50:00	14/12/2026	38
+[Warning]	LEDs.SchDoc	Compiler	Off grid Port GND at 3363.977mil,2800mil	19:50:00	14/12/2026	39
+[Warning]	USB-B.SchDoc	Compiler	Off grid Port GND at 3563.977mil,1900mil	19:50:00	14/12/2026	40
+[Warning]	UART.SchDoc	Compiler	Off grid Port GND at 7263.977mil,2100mil	19:50:00	14/12/2026	41
+[Warning]	Buzzer.SchDoc	Compiler	Off grid Port GND at 7263.977mil,3300mil	19:50:00	14/12/2026	42
+[Warning]	ATmega.SchDoc	Compiler	Off grid Port GND at 8963.977mil,2400mil	19:50:00	14/12/2026	43
+[Warning]	LEDs.SchDoc	Compiler	Off grid Port LED_G at 2415.388mil,4600mil	19:50:00	14/12/2026	44
+[Warning]	LEDs.SchDoc	Compiler	Off grid Port LED_R at 2418.298mil,4000mil	19:50:00	14/12/2026	45
+[Warning]	LEDs.SchDoc	Compiler	Off grid Port LED_Y at 2415.432mil,3400mil	19:50:00	14/12/2026	46
+[Warning]	UART.SchDoc	Compiler	Off grid Port RXD-TXD at 3297.134mil,4300mil	19:50:00	14/12/2026	47
+[Warning]	UART.SchDoc	Compiler	Off grid Port TXD-RXD at 7697.134mil,5200mil	19:50:00	14/12/2026	48
+[Warning]	Botoes.SchDoc	Compiler	Off grid Port VBUS at 3363.977mil,2600mil	19:50:00	14/12/2026	49
+[Warning]	USB-B.SchDoc	Compiler	Off grid Port VBUS at 3563.977mil,1700mil	19:50:00	14/12/2026	50
+[Warning]	UART.SchDoc	Compiler	Off grid Port VBUS at 7263.977mil,1900mil	19:50:00	14/12/2026	51
+[Warning]	Buzzer.SchDoc	Compiler	Off grid Port VBUS at 7263.977mil,3100mil	19:50:00	14/12/2026	52
+[Warning]	ATmega.SchDoc	Compiler	Off grid Port VBUS at 8963.977mil,2200mil	19:50:00	14/12/2026	53
+[Warning]	ATmega.SchDoc	Compiler	Reset contains IO Pin and Unspecified Port objects (Pin U2-1, Port Reset).	19:50:00	14/12/2026	54
+[Warning]	CEM-1206S.SchLib	Compiler	CEM-1206S: Could not find 'CUI_CEM-1206S'	19:50:03	14/12/2026	56
+[Warning]	SnapEDAsch.SchLib	Compiler	PS1240P02BT: Could not find 'XDCR_PS1240P02BT' in 'C:\Users\Natasha\snapeda-altium\conversion_dir\SnapEDApcb.PcbLib'	19:50:03	14/12/2026	57
+[Info]	Components.LibPkg	Compiler	Compile successful, no errors found.	19:50:03	14/12/2026	58
