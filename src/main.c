@@ -1,6 +1,7 @@
 #include <avr/interrupt.h>
 #include <avr/io.h>
 #include <avr/pgmspace.h>
+#include <util/atomic.h>
 #include "buttons.h"
 #include "buzzer.h"
 #include "config.h"
@@ -19,10 +20,14 @@ static void set_mode(SystemMode mode) {
   buzzer_stop_all();
   serial_modes_reset();
 
-  PORTD &= (uint8_t)~(_BV(PD5) | _BV(PD6) | _BV(PD7));
-  for (i = 0; i < BUZZER_COUNT; ++i) {
-    if (i + 1U == (uint8_t)current_mode) {
-      PORTD |= LED_BITS[i];
+  // Atómico: os LEDs partilham as portas B e D com os buzzers, que o Timer2 altera.
+  ATOMIC_BLOCK(ATOMIC_RESTORESTATE) {
+    for (i = 0; i < BUZZER_COUNT; ++i) {
+      if (i + 1U == (uint8_t)current_mode) {
+        *LED_PINS[i].port |= LED_PINS[i].mask;
+      } else {
+        *LED_PINS[i].port &= (uint8_t)~LED_PINS[i].mask;
+      }
     }
   }
 
@@ -31,12 +36,14 @@ static void set_mode(SystemMode mode) {
   uart_write_string_P(PSTR("\r\n"));
 }
 
-// LEDs (PD5-PD7) como saída; botões (PD2-PD4) como entrada com pull-up.
+// LEDs como saída e apagados; botões e buzzers são configurados nos seus init.
 static void init_system(void) {
-  DDRD |= _BV(PD5) | _BV(PD6) | _BV(PD7);
-  PORTD &= (uint8_t)~(_BV(PD5) | _BV(PD6) | _BV(PD7));
-  DDRD &= (uint8_t)~(_BV(PD2) | _BV(PD3) | _BV(PD4));
-  PORTD |= _BV(PD2) | _BV(PD3) | _BV(PD4);
+  uint8_t i;
+
+  for (i = 0; i < BUZZER_COUNT; ++i) {
+    *LED_PINS[i].ddr |= LED_PINS[i].mask;
+    *LED_PINS[i].port &= (uint8_t)~LED_PINS[i].mask;
+  }
 
   buzzer_init();
   uart_init();

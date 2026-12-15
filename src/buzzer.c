@@ -28,14 +28,18 @@ static const uint16_t NOTE_FREQUENCIES[MIDI_MAX_NOTE - MIDI_MIN_NOTE + 1U] = {
 };
 
 static void buzzer_pin_low(uint8_t index) {
-  PORTB &= (uint8_t)~BUZZER_BITS[index];
+  *BUZZER_PINS[index].port &= (uint8_t)~BUZZER_PINS[index].mask;
+}
+
+static void buzzer_pin_high(uint8_t index) {
+  *BUZZER_PINS[index].port |= BUZZER_PINS[index].mask;
 }
 
 void buzzer_init(void) {
   uint8_t i;
 
   for (i = 0; i < BUZZER_COUNT; ++i) {
-    DDRB |= BUZZER_BITS[i];
+    *BUZZER_PINS[i].ddr |= BUZZER_PINS[i].mask;
     buzzer_pin_low(i);
     buzzers[i].active = 0;
     buzzers[i].output_high = 0;
@@ -147,7 +151,7 @@ ISR(TIMER2_COMPA_vect) {
       buzzers[i].phase_us -= buzzers[i].half_period_us;
       buzzers[i].output_high = !buzzers[i].output_high;
       if (buzzers[i].output_high) {
-        PORTB |= BUZZER_BITS[i];
+        buzzer_pin_high(i);
       } else {
         buzzer_pin_low(i);
       }

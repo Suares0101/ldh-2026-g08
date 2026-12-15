@@ -7,21 +7,24 @@
 static uint8_t pressed_state;
 
 void buttons_init(void) {
-  DDRD &= (uint8_t)~(_BV(PD2) | _BV(PD3) | _BV(PD4));
-  PORTD |= _BV(PD2) | _BV(PD3) | _BV(PD4);
+  uint8_t i;
+
+  // Entradas com pull-up interno (a placa também tem pull-up externo).
+  for (i = 0; i < BUZZER_COUNT; ++i) {
+    *BUTTON_PINS[i].ddr &= (uint8_t)~BUTTON_PINS[i].mask;
+    *BUTTON_PINS[i].port |= BUTTON_PINS[i].mask;
+  }
   pressed_state = 0U;
 }
 
 bool button_pressed(uint8_t index) {
-  uint8_t mask;
   bool pressed;
 
   if (index >= BUZZER_COUNT) {
     return false;
   }
 
-  mask = BUTTON_BITS[index];
-  if ((PIND & mask) != 0U) {
+  if ((*BUTTON_PINS[index].pin & BUTTON_PINS[index].mask) != 0U) {
     pressed_state &= (uint8_t)~(1U << index);
     return false;
   }

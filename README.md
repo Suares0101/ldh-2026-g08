@@ -129,8 +129,8 @@ que cada um possa gerar a sua frequência em hardware:
 ### Protótipo de teste (Arduino Uno)
 
 Pinos usados no protótipo (mesma ligação do Tinkercad). **O firmware atual
-(`include/config.h`) ainda usa estes pinos**; tem de ser atualizado para os
-pinos da placa final antes de a programar.
+(`include/config.h`) já usa os pinos da placa final**; para voltar a testar no
+protótipo é preciso religar os componentes ou mudar as tabelas de pinos.
 
 | Função | Pino Uno | Pino AVR |
 | --- | --- | --- |

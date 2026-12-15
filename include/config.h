@@ -28,9 +28,23 @@ typedef enum {
   MODE_RECORD = 3
 } SystemMode;
 
-// Pinos: buzzers em PB0-PB2, botões em PD2-PD4, LEDs em PD5-PD7.
-static const uint8_t BUZZER_BITS[BUZZER_COUNT] = {_BV(0), _BV(1), _BV(2)};
-static const uint8_t BUTTON_BITS[BUZZER_COUNT] = {_BV(2), _BV(3), _BV(4)};
-static const uint8_t LED_BITS[BUZZER_COUNT] = {_BV(5), _BV(6), _BV(7)};
+// Um pino de I/O: registos da sua porta e máscara do bit.
+typedef struct {
+  volatile uint8_t *port;
+  volatile uint8_t *ddr;
+  volatile uint8_t *pin;
+  uint8_t mask;
+} IoPin;
+
+#define IO_PB(n) {&PORTB, &DDRB, &PINB, _BV(n)}
+#define IO_PD(n) {&PORTD, &DDRD, &PIND, _BV(n)}
+
+// Pinos da placa final (esquemático em hardware/):
+// buzzers BUZ1 = PD3, BUZ2 = PD6, BUZ3 = PB1;
+// botões  BTN1 = PD2, BTN2 = PB0, BTN3 = PD4;
+// LEDs    verde = PD5 (modo 1), vermelho = PB2 (modo 2), amarelo = PD7 (modo 3).
+static const IoPin BUZZER_PINS[BUZZER_COUNT] = {IO_PD(PD3), IO_PD(PD6), IO_PB(PB1)};
+static const IoPin BUTTON_PINS[BUZZER_COUNT] = {IO_PD(PD2), IO_PB(PB0), IO_PD(PD4)};
+static const IoPin LED_PINS[BUZZER_COUNT] = {IO_PD(PD5), IO_PB(PB2), IO_PD(PD7)};
 
 #endif
