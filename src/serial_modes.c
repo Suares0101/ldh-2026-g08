@@ -249,6 +249,7 @@ static void receive_midi_byte(uint8_t value) {
 
 // Chamada ao mudar de modo: descarta qualquer comando ou trama a meio.
 void serial_modes_reset(void) {
+  uart_rx_clear();  // bytes recebidos no modo anterior não passam para o novo
   reset_midi_receiver();
   live_command_length = 0;
   live_command_overflow = 0;

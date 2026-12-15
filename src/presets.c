@@ -61,7 +61,10 @@ static uint8_t read_event(uint8_t index, uint8_t *channel, uint8_t *note,
          *duration >= MIDI_MIN_DURATION && *duration <= MIDI_MAX_DURATION;
 }
 
-static void schedule_next_event(uint8_t voice_index, uint32_t now_ms) {
+// Procura o próximo evento desta voz e começa-o no instante start_ms. As notas
+// seguintes usam o fim exato da anterior (não o "agora"), para que a latência do
+// ciclo não se acumule e as três vozes não se desencontrem.
+static void schedule_next_event(uint8_t voice_index, uint32_t start_ms) {
   VoiceState *voice = &voices[voice_index];
 
   while (voice->scan_index < event_count) {
@@ -80,7 +83,7 @@ static void schedule_next_event(uint8_t voice_index, uint32_t now_ms) {
     }
 
     voice->waiting = 1;
-    voice->event_started_at_ms = now_ms;
+    voice->event_started_at_ms = start_ms;
     voice->event_duration_ms = (uint16_t)duration * 10U;
     buzzer_start(voice_index, midi_note_frequency(note), voice->event_duration_ms);
     return;
@@ -98,6 +101,7 @@ void preset_stop_playback(void) {
 void preset_play(uint8_t slot) {
   uint8_t count;
   uint8_t i;
+  uint32_t start_ms;
 
   playing = 0;
   buzzer_stop_all();
@@ -109,11 +113,12 @@ void preset_play(uint8_t slot) {
   playing_slot = slot;
   event_count = count;
   playing = 1;
+  start_ms = buzzer_millis();  // o mesmo instante de arranque para as três vozes
   for (i = 0; i < BUZZER_COUNT; ++i) {
     voices[i].scan_index = 0;
     voices[i].waiting = 0;
     voices[i].finished = 0;
-    schedule_next_event(i, buzzer_millis());
+    schedule_next_event(i, start_ms);
   }
 
   uart_write_string_P(PSTR("A tocar musica "));
@@ -135,23 +140,18 @@ void preset_update(void) {
     if (voice->finished) {
       continue;
     }
-    all_finished = 0;
 
     if (voice->waiting &&
         (uint32_t)(now - voice->event_started_at_ms) >= voice->event_duration_ms) {
       voice->waiting = 0;
       buzzer_stop(i);
+      schedule_next_event(i, voice->event_started_at_ms + voice->event_duration_ms);
     }
-    if (!voice->waiting) {
-      schedule_next_event(i, now);
-    }
-  }
-
-  for (i = 0; i < BUZZER_COUNT; ++i) {
-    if (!voices[i].finished) {
+    if (!voice->finished) {
       all_finished = 0;
     }
   }
+
   if (all_finished) {
     playing = 0;
   }
