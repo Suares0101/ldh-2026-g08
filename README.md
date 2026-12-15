@@ -78,8 +78,8 @@ esquemático `hardware/` (folha `ATmega.SchDoc`):
 | Botão B2 (preset 2 no modo 1) | `BTN2` | PB0 | 14 | — |
 | Botão B3 (muda de modo) | `BTN3` | PD4 | 6 | — |
 | LED1 verde (modo 1) | `LED_G` | PD5 | 11 | — |
-| LED2 vermelho (modo 2) | `LED_R` | PB2 | 16 | — |
-| LED3 amarelo (modo 3) | `LED_Y` | PD7 | 13 | — |
+| LED2 amarelo (modo 2) | `LED_Y` | PD7 | 13 | — |
+| LED3 vermelho (modo 3) | `LED_R` | PB2 | 16 | — |
 | UART RXD (← TXD do FT232) | — | PD0 | 2 | USART0 |
 | UART TXD (→ RXD do FT232) | — | PD1 | 3 | USART0 |
 | Cristal 16 MHz | — | PB6 / PB7 | 9 / 10 | XTAL1 / XTAL2 |
@@ -98,11 +98,16 @@ que cada um possa gerar a sua frequência em hardware:
 | BUZ3 | PB1 | Timer1 (16 bits) | OC1A | CTC, toggle em comparação |
 
 - Frequência gerada: `f = F_CPU / (2 · N · (1 + OCRx))`, com `N` = prescaler.
+  O firmware escolhe o menor `N` em que o OCR cabe no timer; o erro máximo
+  em 100–2400 Hz é de 0,7 % (Timer2), 1,0 % (Timer0) e 0,01 % (Timer1).
 - O Timer1 (16 bits) dá mais resolução nas notas graves.
 - O Timer0 fica ocupado pelo BUZ2: não usar `millis()`, `delay()` nem
   `tone()` da biblioteca Arduino (o firmware já não as usa).
-- A base de tempo das durações tem de vir de outro timer ou da interrupção de
-  um destes (ver [Limites atuais](#limites-atuais)).
+- Base de tempo: o Timer0 nunca pára. Com o BUZ2 em silêncio fica a 1 ms
+  (N = 64, OCR0A = 249); a interrupção `TIMER0_COMPA` soma ao relógio os
+  ciclos de cada período, `(1 + OCR0A) · N`, e cala cada buzzer quando a sua
+  duração acaba. Com uma nota grave no BUZ2 o relógio avança aos saltos
+  (até ≈ 5 ms a 100 Hz).
 
 #### Circuito
 
@@ -225,13 +230,12 @@ Os campos são transmitidos por ordem, um byte de cada vez:
   bloqueios).
 - `include/` – cabeçalhos com a configuração (`config.h`) e as interfaces dos
   módulos.
-- GPIO, Timer2, UART e EEPROM são controlados diretamente pelos registos AVR
-  e pela avr-libc. Não é usada nenhuma função da biblioteca Arduino
+- GPIO, Timer0/1/2, UART e EEPROM são controlados diretamente pelos registos
+  AVR e pela avr-libc. Não é usada nenhuma função da biblioteca Arduino
   (`Serial`, `EEPROM`, `millis`, `digitalWrite`, etc.).
-- Firmware atual (protótipo): o Timer2 usa CTC, prescaler 8 e comparação a
-  cada 20 μs para atualizar os sinais dos três buzzers por software e
-  fornecer a base de tempo. Na placa final, cada buzzer passa para o seu
-  timer (ver [Timers por buzzer](#timers-por-buzzer)).
+- Cada buzzer é gerado em hardware pelo seu timer, em CTC com toggle na saída
+  OC2B, OC0A ou OC1A; a interrupção do Timer0 dá a base de tempo (ver
+  [Timers por buzzer](#timers-por-buzzer)).
 - `src/midi_para_trama.pyw` – conversor de ficheiros MIDI para a trama binária
   recebida no modo 3. Usa 9600 baud fixos (igual ao firmware) e mostra a trama
   em hexadecimal antes de a enviar.
@@ -309,8 +313,9 @@ Casos de teste a ensaiar no protótipo e, depois, na placa final. A coluna
   confirmados com os buzzers e drivers finais.
 - Na placa final os três timers (Timer0, Timer1 e Timer2) ficam ocupados pelos
   buzzers; não há timers livres para outras funções.
-- Firmware ainda com os pinos do protótipo: falta atualizar `config.h`,
-  `buttons.c` e `buzzer.c` para os pinos da placa final.
+- Enquanto o BUZ2 toca uma nota, o relógio do firmware avança aos saltos de
+  um período do Timer0 (até ≈ 5 ms a 100 Hz; ≈ 1,9 ms na nota MIDI 60), o que
+  dá esse erro nas durações.
 - A EEPROM tem um número limitado de ciclos de escrita; evitar regravações
   desnecessárias.
 

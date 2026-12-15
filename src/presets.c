@@ -34,7 +34,7 @@ static uint8_t preset_valid(uint8_t slot, uint8_t *count) {
   }
 
   *count = eeprom_read_byte((const uint8_t *)(uintptr_t)(address + 1U));
-  return *count > 0U && *count <= MAX_EVENTS;
+  return *count > 0U;  // count é uint8_t: nunca passa de MAX_EVENTS (255)
 }
 
 static uint8_t read_event(uint8_t index, uint8_t *channel, uint8_t *note,

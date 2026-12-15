@@ -42,9 +42,11 @@ typedef struct {
 // Pinos da placa final (esquemático em hardware/):
 // buzzers BUZ1 = PD3, BUZ2 = PD6, BUZ3 = PB1;
 // botões  BTN1 = PD2, BTN2 = PB0, BTN3 = PD4;
-// LEDs    verde = PD5 (modo 1), vermelho = PB2 (modo 2), amarelo = PD7 (modo 3).
+// LEDs    verde = PD5 (modo 1), amarelo = PD7 (modo 2), vermelho = PB2 (modo 3).
+// Os pinos dos buzzers não podem mudar só aqui: são as saídas OC2B, OC0A e OC1A
+// dos timers usados em src/buzzer.c.
 static const IoPin BUZZER_PINS[BUZZER_COUNT] = {IO_PD(PD3), IO_PD(PD6), IO_PB(PB1)};
 static const IoPin BUTTON_PINS[BUZZER_COUNT] = {IO_PD(PD2), IO_PB(PB0), IO_PD(PD4)};
-static const IoPin LED_PINS[BUZZER_COUNT] = {IO_PD(PD5), IO_PB(PB2), IO_PD(PD7)};
+static const IoPin LED_PINS[BUZZER_COUNT] = {IO_PD(PD5), IO_PD(PD7), IO_PB(PB2)};
 
 #endif
