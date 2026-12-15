@@ -77,9 +77,9 @@ esquemático `hardware/` (folha `ATmega.SchDoc`):
 | Botão B1 (preset 1 no modo 1) | `BTN1` | PD2 | 4 | — |
 | Botão B2 (preset 2 no modo 1) | `BTN2` | PB0 | 14 | — |
 | Botão B3 (muda de modo) | `BTN3` | PD4 | 6 | — |
-| LED1 verde (modo 1) | `LED_G` | PD5 | 11 | — |
+| LED1 vermelho (modo 1) | `LED_R` | PB2 | 16 | — |
 | LED2 amarelo (modo 2) | `LED_Y` | PD7 | 13 | — |
-| LED3 vermelho (modo 3) | `LED_R` | PB2 | 16 | — |
+| LED3 verde (modo 3) | `LED_G` | PD5 | 11 | — |
 | UART RXD (← TXD do FT232) | — | PD0 | 2 | USART0 |
 | UART TXD (→ RXD do FT232) | — | PD1 | 3 | USART0 |
 | Cristal 16 MHz | — | PB6 / PB7 | 9 / 10 | XTAL1 / XTAL2 |
